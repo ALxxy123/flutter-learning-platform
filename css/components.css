@@ -1,0 +1,661 @@
+/* =====================================================
+   Flutter Learning Platform - Components
+   مكونات الواجهة بتصميم Flutter الاحترافي
+   ===================================================== */
+
+/* ============ بطاقة اليوم ============ */
+.day-header {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.day-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gradient-flutter);
+}
+
+.day-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: rgba(1, 117, 194, 0.1);
+    color: var(--flutter-blue);
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+}
+
+.day-num {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--flutter-blue);
+    color: white;
+    border-radius: 50%;
+    font-size: 0.75rem;
+}
+
+.day-main-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-sm);
+}
+
+.day-concept {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    color: var(--flutter-navy);
+    margin-bottom: var(--spacing-md);
+}
+
+.day-meta {
+    display: flex;
+    gap: var(--spacing-lg);
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+/* ============ شبكة الجلسات ============ */
+.sessions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+.session-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.session-card:hover {
+    border-color: var(--flutter-cyan);
+    box-shadow: var(--shadow-md);
+}
+
+.session-header {
+    padding: var(--spacing-lg);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.session-type {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.session-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    font-size: 1.25rem;
+}
+
+.session-icon.morning {
+    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+    color: #D97706;
+}
+
+.session-icon.evening {
+    background: linear-gradient(135deg, #E9D5FF 0%, #C4B5FD 100%);
+    color: #7C3AED;
+}
+
+.session-info h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 2px;
+}
+
+.session-info span {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.session-duration {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}
+
+.session-body {
+    padding: var(--spacing-lg);
+}
+
+/* ============ قائمة المواضيع ============ */
+.session-topics {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.topic-item {
+    display: flex;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.topic-item:hover {
+    background: var(--color-bg);
+}
+
+.topic-check {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.topic-check:hover {
+    border-color: var(--flutter-blue);
+}
+
+.topic-check.completed {
+    background: var(--color-success);
+    border-color: var(--color-success);
+}
+
+.topic-check.completed::after {
+    content: '✓';
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.topic-content h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 2px;
+    transition: var(--transition);
+}
+
+.topic-item:hover .topic-content h4 {
+    color: var(--flutter-blue);
+}
+
+.topic-content p {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+}
+
+/* ============ صندوق النصيحة ============ */
+.tip-box {
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background: rgba(84, 197, 248, 0.08);
+    border: 1px dashed var(--flutter-cyan);
+    border-radius: var(--radius-md);
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.tip-icon {
+    font-size: 1.25rem;
+}
+
+.tip-content h4 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--flutter-navy);
+    margin-bottom: 4px;
+}
+
+.tip-content p {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
+/* ============ بطاقة التمرين ============ */
+.exercise-card {
+    background: var(--gradient-hero);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.exercise-card::after {
+    content: '';
+    position: absolute;
+    left: -50px;
+    bottom: -50px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+}
+
+.exercise-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    position: relative;
+    z-index: 1;
+}
+
+.exercise-icon {
+    width: 52px;
+    height: 52px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.exercise-meta h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.exercise-meta span {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.exercise-body {
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+    z-index: 1;
+}
+
+.exercise-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.exercise-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+}
+
+.exercise-xp {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-full);
+    font-weight: 700;
+}
+
+.exercise-card button {
+    background: white;
+    color: var(--flutter-blue);
+    border: none;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.exercise-card button:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ============ الاختبار ============ */
+.quiz-header {
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.quiz-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.quiz-progress {
+    background: var(--flutter-blue);
+    color: white;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.quiz-body {
+    padding: var(--spacing-xl);
+}
+
+.quiz-question {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.5;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.quiz-option {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--color-bg);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.quiz-option:hover {
+    border-color: var(--flutter-cyan);
+}
+
+.quiz-option.selected {
+    background: rgba(1, 117, 194, 0.08);
+    border-color: var(--flutter-blue);
+}
+
+.option-indicator {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    transition: var(--transition);
+}
+
+.quiz-option.selected .option-indicator {
+    background: var(--flutter-blue);
+    border-color: var(--flutter-blue);
+    color: white;
+}
+
+.quiz-footer {
+    padding: var(--spacing-lg);
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+}
+
+/* ============ الأزرار العامة ============ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--flutter-blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--flutter-blue-dark);
+}
+
+.btn-secondary {
+    background: var(--color-bg);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+    background: var(--color-border);
+}
+
+.btn-success {
+    background: var(--color-success);
+    color: white;
+}
+
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: var(--radius-sm);
+}
+
+/* ============ عارض الـ Widgets ============ */
+.widget-tree-visualizer {
+    max-width: 900px;
+    width: 100%;
+}
+
+.visualizer-header {
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.visualizer-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.visualizer-controls {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.visualizer-body {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    min-height: 400px;
+}
+
+.tree-canvas {
+    padding: var(--spacing-lg);
+    overflow: auto;
+    background: var(--color-bg);
+}
+
+.widget-node {
+    padding: var(--spacing-sm) var(--spacing-md);
+    margin: var(--spacing-xs) 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.widget-node:hover,
+.widget-node.selected {
+    border-color: var(--flutter-blue);
+    background: rgba(1, 117, 194, 0.05);
+}
+
+.node-content {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.node-icon {
+    font-size: 1rem;
+}
+
+.node-name {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.node-children {
+    padding-right: var(--spacing-lg);
+    margin-right: var(--spacing-sm);
+    border-right: 2px dashed var(--color-border);
+}
+
+.widget-info-panel {
+    padding: var(--spacing-lg);
+    border-right: 1px solid var(--color-border);
+    background: var(--color-surface);
+}
+
+.widget-info-panel h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+    color: var(--flutter-blue);
+}
+
+.info-content p {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+}
+
+/* ============ محرر الكود ============ */
+.playground-container {
+    max-width: 1000px;
+    width: 100%;
+}
+
+.playground-header {
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.playground-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.playground-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.playground-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 400px;
+}
+
+.code-editor {
+    border-left: 1px solid var(--color-border);
+}
+
+.editor-header,
+.output-header {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.code-textarea {
+    width: 100%;
+    height: calc(100% - 36px);
+    padding: var(--spacing-md);
+    background: #1E293B;
+    color: #E2E8F0;
+    border: none;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    resize: none;
+}
+
+.code-textarea:focus {
+    outline: none;
+}
+
+.code-output {
+    background: var(--color-bg);
+}
+
+.output-preview {
+    padding: var(--spacing-md);
+    height: calc(100% - 36px);
+    overflow: auto;
+}

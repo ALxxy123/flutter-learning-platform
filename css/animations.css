@@ -1,0 +1,683 @@
+/* =====================================================
+   Flutter Learning Platform - Animations
+   حركات وتأثيرات احترافية للمنصة
+   ===================================================== */
+
+/* ============ Keyframe Animations ============ */
+
+/* Float Animation */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* Pulse */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Wing Flap for Flutter Bird */
+@keyframes wingFlap {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+    }
+    25% {
+        transform: rotate(-5deg) scale(1.05);
+    }
+    75% {
+        transform: rotate(5deg) scale(0.95);
+    }
+}
+
+/* Body Pulse */
+@keyframes bodyPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* Fade In */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Fade In Up */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Fade In Down */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Fade In Right (for RTL) */
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Fade In Left (for RTL) */
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Scale In */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Scale Out */
+@keyframes scaleOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+
+/* Slide In Up */
+@keyframes slideInUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Slide Out Down */
+@keyframes slideOutDown {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+}
+
+/* Modal Slide Up */
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Node Appear (for Widget Tree) */
+@keyframes nodeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Bounce */
+@keyframes bounce {
+    0%, 20%, 53%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40%, 43% {
+        transform: translateY(-20px);
+    }
+    70% {
+        transform: translateY(-10px);
+    }
+    90% {
+        transform: translateY(-4px);
+    }
+}
+
+/* Shake */
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+/* Spin */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Glow Pulse */
+@keyframes glowPulse {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(84, 197, 248, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(84, 197, 248, 0.6);
+    }
+}
+
+/* Progress Fill */
+@keyframes progressFill {
+    from {
+        width: 0;
+    }
+}
+
+/* Check Mark */
+@keyframes checkMark {
+    0% {
+        transform: scale(0);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Confetti */
+@keyframes confetti {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Typewriter */
+@keyframes typewriter {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+/* Blink Cursor */
+@keyframes blinkCursor {
+    0%, 50% {
+        border-color: var(--flutter-cyan);
+    }
+    51%, 100% {
+        border-color: transparent;
+    }
+}
+
+/* Gradient Shift */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Ripple */
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* ============ Animation Classes ============ */
+
+.animate-fadeIn {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.animate-fadeInUp {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.animate-fadeInDown {
+    animation: fadeInDown 0.5s ease-out;
+}
+
+.animate-fadeInRight {
+    animation: fadeInRight 0.5s ease-out;
+}
+
+.animate-fadeInLeft {
+    animation: fadeInLeft 0.5s ease-out;
+}
+
+.animate-scaleIn {
+    animation: scaleIn 0.3s ease-out;
+}
+
+.animate-bounce {
+    animation: bounce 1s ease-in-out;
+}
+
+.animate-shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+.animate-pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* ============ Stagger Delays ============ */
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+.stagger-7 { animation-delay: 0.7s; }
+.stagger-8 { animation-delay: 0.8s; }
+
+/* ============ Transition Utilities ============ */
+
+.transition-none {
+    transition: none !important;
+}
+
+.transition-fast {
+    transition: all 150ms ease !important;
+}
+
+.transition-normal {
+    transition: all 250ms ease !important;
+}
+
+.transition-slow {
+    transition: all 400ms ease !important;
+}
+
+/* ============ Hover Effects ============ */
+
+.hover-lift {
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.hover-scale {
+    transition: transform var(--transition-fast);
+}
+
+.hover-scale:hover {
+    transform: scale(1.05);
+}
+
+.hover-glow {
+    transition: box-shadow var(--transition-normal);
+}
+
+.hover-glow:hover {
+    box-shadow: var(--shadow-glow);
+}
+
+.hover-border {
+    transition: border-color var(--transition-fast);
+}
+
+.hover-border:hover {
+    border-color: var(--flutter-cyan);
+}
+
+/* ============ Button Ripple Effect ============ */
+
+.ripple-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple-effect::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 50%;
+    left: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 60%);
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+}
+
+.ripple-effect:active::after {
+    animation: ripple 0.6s ease-out;
+}
+
+/* ============ Loading States ============ */
+
+.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--bg-tertiary);
+    border-top-color: var(--flutter-cyan);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* ============ Skeleton Loading ============ */
+
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        var(--bg-tertiary) 25%,
+        var(--bg-secondary) 50%,
+        var(--bg-tertiary) 75%
+    );
+    background-size: 200% 100%;
+    animation: gradientShift 1.5s ease-in-out infinite;
+    border-radius: var(--radius-sm);
+}
+
+.skeleton-text {
+    height: 16px;
+    margin-bottom: 8px;
+}
+
+.skeleton-title {
+    height: 24px;
+    width: 60%;
+    margin-bottom: 16px;
+}
+
+.skeleton-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+}
+
+.skeleton-card {
+    height: 200px;
+    border-radius: var(--radius-lg);
+}
+
+/* ============ Page Transitions ============ */
+
+.page-enter {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.page-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.page-exit {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.page-exit-active {
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* ============ Success Animation ============ */
+
+.success-checkmark {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.success-checkmark .circle {
+    width: 80px;
+    height: 80px;
+    position: absolute;
+    border-radius: 50%;
+    background: var(--success);
+    animation: scaleIn 0.3s ease-out;
+}
+
+.success-checkmark .check {
+    position: absolute;
+    width: 30px;
+    height: 15px;
+    border-left: 4px solid white;
+    border-bottom: 4px solid white;
+    transform: translate(25px, 30px) rotate(-45deg);
+    animation: checkMark 0.3s ease-out 0.2s backwards;
+}
+
+/* ============ Confetti Animation ============ */
+
+.confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: confetti 3s ease-out forwards;
+}
+
+.confetti:nth-child(1) { left: 10%; background: #FF6B6B; animation-delay: 0s; }
+.confetti:nth-child(2) { left: 20%; background: #4ECDC4; animation-delay: 0.1s; }
+.confetti:nth-child(3) { left: 30%; background: #45B7D1; animation-delay: 0.2s; }
+.confetti:nth-child(4) { left: 40%; background: #96CEB4; animation-delay: 0.3s; }
+.confetti:nth-child(5) { left: 50%; background: #FFEAA7; animation-delay: 0.4s; }
+.confetti:nth-child(6) { left: 60%; background: #DDA0DD; animation-delay: 0.5s; }
+.confetti:nth-child(7) { left: 70%; background: #98D8C8; animation-delay: 0.6s; }
+.confetti:nth-child(8) { left: 80%; background: #F7DC6F; animation-delay: 0.7s; }
+.confetti:nth-child(9) { left: 90%; background: #BB8FCE; animation-delay: 0.8s; }
+
+/* ============ Typing Animation ============ */
+
+.typing-animation {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-left: 3px solid var(--flutter-cyan);
+    animation: typewriter 2s steps(30) forwards, blinkCursor 0.75s step-end infinite;
+}
+
+/* ============ Widget Tree Node Animations ============ */
+
+.widget-node {
+    animation: nodeAppear 0.4s ease-out backwards;
+}
+
+.widget-node.level-0 { animation-delay: 0s; }
+.widget-node.level-1 { animation-delay: 0.1s; }
+.widget-node.level-2 { animation-delay: 0.2s; }
+.widget-node.level-3 { animation-delay: 0.3s; }
+.widget-node.level-4 { animation-delay: 0.4s; }
+
+.widget-node.highlight {
+    animation: glowPulse 1s ease-in-out infinite;
+    border-color: var(--flutter-cyan);
+}
+
+/* ============ Code Highlight Animation ============ */
+
+.code-highlight {
+    position: relative;
+}
+
+.code-highlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(84, 197, 248, 0.2);
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* ============ Achievement Pop Animation ============ */
+
+.achievement-pop {
+    animation: scaleIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ============ Counter Animation ============ */
+
+.counter-animate {
+    display: inline-block;
+    animation: scaleIn 0.3s ease-out;
+}
+
+/* ============ Progress Ring Animation ============ */
+
+.progress-ring-circle {
+    transition: stroke-dashoffset 1s ease-out;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+
+/* ============ Slide Animations for Carousels ============ */
+
+.slide-next-enter {
+    transform: translateX(-100%);
+    opacity: 0;
+}
+
+.slide-next-enter-active {
+    transform: translateX(0);
+    opacity: 1;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.slide-prev-enter {
+    transform: translateX(100%);
+    opacity: 0;
+}
+
+.slide-prev-enter-active {
+    transform: translateX(0);
+    opacity: 1;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+/* ============ Mobile Animations (Reduced Motion) ============ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
