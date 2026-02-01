@@ -659,3 +659,356 @@
     height: calc(100% - 36px);
     overflow: auto;
 }
+
+/* ============ الدروس التفاعلية ============ */
+.interactive-modal {
+    max-width: 900px;
+    max-height: 90vh;
+    overflow: auto;
+}
+
+.interactive-header {
+    padding: var(--spacing-xl);
+    background: var(--gradient-hero);
+    color: white;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.interactive-header h2 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-sm);
+}
+
+.interactive-header p {
+    opacity: 0.9;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+.interactive-body {
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+/* بطاقة الدرس */
+.lesson-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.lesson-header {
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.lesson-id {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: var(--flutter-blue);
+    color: white;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.lesson-header h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.lesson-explanation {
+    padding: var(--spacing-lg);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+/* Code Block */
+.code-block {
+    margin: 0 var(--spacing-lg) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+}
+
+.code-header {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: #1E293B;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.code-lang {
+    color: var(--flutter-cyan);
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.copy-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: var(--transition);
+}
+
+.copy-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.code-content {
+    background: #0F172A;
+    padding: var(--spacing-md);
+    overflow-x: auto;
+    margin: 0;
+}
+
+.code-content code {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #E2E8F0;
+    white-space: pre;
+    display: block;
+}
+
+/* Syntax Highlighting */
+.code-content .kw { color: #C792EA; }  /* Keywords - Purple */
+.code-content .type { color: #82AAFF; }  /* Types - Blue */
+.code-content .str { color: #C3E88D; }  /* Strings - Green */
+.code-content .cmt { color: #676E95; font-style: italic; }  /* Comments - Gray */
+.code-content .num { color: #F78C6C; }  /* Numbers - Orange */
+
+/* شرح الكود */
+.code-explanations {
+    padding: var(--spacing-lg);
+    background: rgba(1, 117, 194, 0.05);
+    border-top: 1px solid var(--color-border);
+}
+
+.code-explanations h4 {
+    color: var(--flutter-blue);
+    margin-bottom: var(--spacing-md);
+    font-size: 1rem;
+}
+
+.code-exp-item {
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px dashed var(--color-border);
+}
+
+.code-exp-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.exp-line {
+    display: block;
+    background: #1E293B;
+    color: #82AAFF;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    margin-bottom: var(--spacing-sm);
+    direction: ltr;
+    text-align: left;
+}
+
+.exp-text {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* التمارين */
+.exercise-block {
+    margin: 0 var(--spacing-lg) var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px dashed var(--color-success);
+    border-radius: var(--radius-md);
+}
+
+.exercise-title {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.exercise-title span {
+    font-size: 1.25rem;
+}
+
+.exercise-title h4 {
+    color: var(--color-success);
+    font-weight: 700;
+}
+
+.exercise-instruction {
+    color: var(--color-text);
+    margin-bottom: var(--spacing-md);
+}
+
+.exercise-hints {
+    background: rgba(255, 255, 255, 0.5);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.exercise-hints ul {
+    margin-top: var(--spacing-sm);
+    padding-right: var(--spacing-lg);
+}
+
+.exercise-hints li {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.solution-toggle {
+    margin-top: var(--spacing-md);
+}
+
+.solution-toggle summary {
+    cursor: pointer;
+    color: var(--flutter-blue);
+    font-weight: 600;
+    padding: var(--spacing-sm);
+}
+
+.solution-toggle summary:hover {
+    text-decoration: underline;
+}
+
+.solution-code {
+    margin-top: var(--spacing-sm);
+    border-radius: var(--radius-sm);
+}
+
+/* التحديات */
+.challenge-block {
+    margin: 0 var(--spacing-lg) var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px dashed var(--color-warning);
+    border-radius: var(--radius-md);
+}
+
+.challenge-title {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.challenge-title span {
+    font-size: 1.25rem;
+}
+
+.challenge-title h4 {
+    color: var(--color-warning);
+    font-weight: 700;
+}
+
+.challenge-hint {
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-sm);
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+}
+
+/* خطوات المشروع */
+.project-step {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.step-header {
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--gradient-flutter);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.step-number {
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.step-header h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.project-step .code-block {
+    margin: var(--spacing-lg);
+}
+
+/* زر الدروس التفاعلية */
+.interactive-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    background: var(--gradient-flutter);
+    border: none;
+    color: white;
+    padding: var(--spacing-md);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.interactive-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* التجاوب */
+@media (max-width: 768px) {
+    .interactive-modal {
+        max-width: 100%;
+        margin: 0;
+        border-radius: 0;
+        max-height: 100vh;
+    }
+    
+    .code-content code {
+        font-size: 0.8rem;
+    }
+    
+    .exp-line {
+        font-size: 0.75rem;
+    }
+}
+

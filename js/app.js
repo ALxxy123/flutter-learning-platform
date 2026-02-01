@@ -213,13 +213,19 @@ const App = {
                             <li class="topic-item">
                                 <div class="topic-check ${this.isTopicCompleted(dayId, type, i) ? 'completed' : ''}"
                                      onclick="App.toggleTopic(${dayId}, '${type}', ${i})"></div>
-                                <div class="topic-content">
+                                <div class="topic-content" onclick="App.showInteractiveLesson(${dayId}, ${i})">
                                     <h4>${topic.title}</h4>
                                     <p>${topic.description}</p>
                                 </div>
                             </li>
                         `).join('')}
                     </ul>
+                    
+                    <!-- زر الدروس التفاعلية -->
+                    <button class="btn btn-primary interactive-btn" onclick="App.showDayLessons(${dayId})" style="width: 100%; margin-top: 16px;">
+                        <span>📖</span>
+                        <span>عرض الدروس التفاعلية مع الأكواد</span>
+                    </button>
                     
                     ${session.exercise ? `
                         <div class="tip-box">
@@ -253,6 +259,197 @@ const App = {
                 </div>
             </div>
         `;
+    },
+
+    // عرض الدروس التفاعلية لليوم
+    showDayLessons(dayId) {
+        const dayKey = `day${dayId}`;
+        const dayData = typeof interactiveLessons !== 'undefined' ? interactiveLessons[dayKey] : null;
+
+        if (!dayData) {
+            this.showAchievement('قريباً!', 'الدروس التفاعلية قيد الإعداد');
+            return;
+        }
+
+        // إنشاء Modal للدروس التفاعلية
+        let modal = document.getElementById('interactiveLessonModal');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'interactiveLessonModal';
+            modal.className = 'modal';
+            document.body.appendChild(modal);
+        }
+
+        modal.innerHTML = `
+            <div class="modal-overlay" onclick="App.closeInteractiveModal()"></div>
+            <div class="modal-content interactive-modal">
+                <button class="modal-close" onclick="App.closeInteractiveModal()">&times;</button>
+                <div class="interactive-header">
+                    <h2>📖 ${dayData.title}</h2>
+                    <p>${dayData.intro}</p>
+                </div>
+                <div class="interactive-body">
+                    ${dayData.lessons ? dayData.lessons.map(lesson => this.buildLessonCard(lesson)).join('') : ''}
+                    ${dayData.projectSteps ? dayData.projectSteps.map(step => this.buildProjectStep(step)).join('') : ''}
+                </div>
+            </div>
+        `;
+
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    },
+
+    // بناء بطاقة الدرس
+    buildLessonCard(lesson) {
+        const codeHighlighted = lesson.code ? this.highlightCode(lesson.code) : '';
+
+        return `
+            <div class="lesson-card">
+                <div class="lesson-header">
+                    <span class="lesson-id">${lesson.id}</span>
+                    <h3>${lesson.title}</h3>
+                </div>
+                <div class="lesson-explanation">
+                    <p>${lesson.explanation.replace(/\n/g, '<br>')}</p>
+                </div>
+                ${lesson.code ? `
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">Dart</span>
+                            <button class="copy-btn" onclick="App.copyCode(this)">📋 نسخ</button>
+                        </div>
+                        <pre class="code-content"><code>${codeHighlighted}</code></pre>
+                    </div>
+                ` : ''}
+                ${lesson.codeExplanation ? `
+                    <div class="code-explanations">
+                        <h4>📝 شرح الكود:</h4>
+                        ${lesson.codeExplanation.map(exp => `
+                            <div class="code-exp-item">
+                                <code class="exp-line">${this.escapeHtml(exp.line)}</code>
+                                <p class="exp-text">${exp.explanation}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+                ${lesson.exercise ? `
+                    <div class="exercise-block">
+                        <div class="exercise-title">
+                            <span>🎯</span>
+                            <h4>${lesson.exercise.title}</h4>
+                        </div>
+                        <p class="exercise-instruction">${lesson.exercise.instruction}</p>
+                        ${lesson.exercise.hints ? `
+                            <div class="exercise-hints">
+                                <strong>💡 تلميحات:</strong>
+                                <ul>
+                                    ${lesson.exercise.hints.map(h => `<li>${h}</li>`).join('')}
+                                </ul>
+                            </div>
+                        ` : ''}
+                        <details class="solution-toggle">
+                            <summary>👀 عرض الحل</summary>
+                            <pre class="code-content solution-code"><code>${this.highlightCode(lesson.exercise.solution || '')}</code></pre>
+                        </details>
+                    </div>
+                ` : ''}
+                ${lesson.challenge ? `
+                    <div class="challenge-block">
+                        <div class="challenge-title">
+                            <span>🏆</span>
+                            <h4>${lesson.challenge.title}</h4>
+                        </div>
+                        <p>${lesson.challenge.description}</p>
+                        <p class="challenge-hint"><strong>💡 تلميح:</strong> ${lesson.challenge.hint}</p>
+                    </div>
+                ` : ''}
+            </div>
+        `;
+    },
+
+    // بناء خطوة المشروع
+    buildProjectStep(step) {
+        return `
+            <div class="project-step">
+                <div class="step-header">
+                    <span class="step-number">${step.step}</span>
+                    <h3>${step.title}</h3>
+                </div>
+                ${step.code ? `
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">Dart</span>
+                            <button class="copy-btn" onclick="App.copyCode(this)">📋 نسخ</button>
+                        </div>
+                        <pre class="code-content"><code>${this.highlightCode(step.code)}</code></pre>
+                    </div>
+                ` : ''}
+            </div>
+        `;
+    },
+
+    // تلوين الكود
+    highlightCode(code) {
+        if (!code) return '';
+
+        let highlighted = this.escapeHtml(code);
+
+        // الكلمات المفتاحية
+        const keywords = ['class', 'extends', 'return', 'void', 'final', 'const', 'var', 'if', 'else', 'for', 'while', 'switch', 'case', 'break', 'true', 'false', 'null', 'this', 'super', 'new', 'async', 'await', 'override', 'required', 'static', 'late', 'get', 'set', 'import', 'package'];
+        const types = ['Widget', 'BuildContext', 'State', 'StatelessWidget', 'StatefulWidget', 'String', 'int', 'double', 'bool', 'List', 'Map', 'Future', 'EdgeInsets', 'Color', 'Colors', 'Icon', 'Icons', 'Text', 'Container', 'Column', 'Row', 'Stack', 'Center', 'Padding', 'SizedBox', 'Card', 'Scaffold', 'AppBar', 'MaterialApp', 'ElevatedButton', 'TextButton', 'IconButton', 'TextField', 'TextFormField', 'Form', 'ListView', 'GridView', 'Navigator', 'BoxDecoration', 'BorderRadius', 'MainAxisAlignment', 'CrossAxisAlignment', 'Expanded', 'Flexible', 'Positioned', 'AlertDialog', 'SnackBar', 'FloatingActionButton', 'Checkbox', 'ListTile', 'Dismissible', 'Key', 'GlobalKey', 'FormState', 'TextEditingController', 'DateTime'];
+
+        keywords.forEach(kw => {
+            const regex = new RegExp(`\\b${kw}\\b`, 'g');
+            highlighted = highlighted.replace(regex, `<span class="kw">${kw}</span>`);
+        });
+
+        types.forEach(type => {
+            const regex = new RegExp(`\\b${type}\\b`, 'g');
+            highlighted = highlighted.replace(regex, `<span class="type">${type}</span>`);
+        });
+
+        // النصوص
+        highlighted = highlighted.replace(/'([^']*)'/g, `<span class="str">'$1'</span>`);
+        highlighted = highlighted.replace(/"([^"]*)"/g, `<span class="str">"$1"</span>`);
+
+        // التعليقات
+        highlighted = highlighted.replace(/\/\/(.*)/g, `<span class="cmt">//$1</span>`);
+
+        // الأرقام
+        highlighted = highlighted.replace(/\b(\d+)\b/g, `<span class="num">$1</span>`);
+
+        return highlighted;
+    },
+
+    // Escape HTML
+    escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    },
+
+    // نسخ الكود
+    copyCode(btn) {
+        const codeBlock = btn.closest('.code-block').querySelector('code');
+        const text = codeBlock.textContent;
+        navigator.clipboard.writeText(text).then(() => {
+            btn.textContent = '✅ تم النسخ';
+            setTimeout(() => btn.textContent = '📋 نسخ', 2000);
+        });
+    },
+
+    // إغلاق Modal
+    closeInteractiveModal() {
+        const modal = document.getElementById('interactiveLessonModal');
+        if (modal) {
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+    },
+
+    // عرض درس تفاعلي محدد
+    showInteractiveLesson(dayId, lessonIndex) {
+        this.showDayLessons(dayId);
     },
 
     // Build project session (Day 7)
